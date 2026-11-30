@@ -289,7 +289,7 @@ section[data-n]:after{content:attr(data-n);position:absolute;right:2%;top:6%;fon
 <section id="s4">
   <div class="num">4 / 14</div><h2 class="t">Primeros pasos</h2>
   <div class="duo">
-    <ol class="steps" id="st4"><li>Crea tu cuenta de GitHub</li><li><b>Fork</b> del repositorio del taller</li><li>Ábrelo en un <b>Codespace</b>: VS Code en el navegador, sin instalar nada</li><li>Crea una rama y tu página: <code>switch</code>, <code>add</code>, <code>commit</code></li><li><code>push</code>, abre la <b>Pull Request</b> y <code>pull</code></li></ol>
+    <ol class="steps" id="st4"><li>Crea tu cuenta de GitHub</li><li><b>Fork</b> del repositorio del taller</li><li>Ábrelo en un <b>Codespace</b>: VS Code en el navegador, sin instalar nada</li><li>Crea una rama y tu página: <code>switch</code>, <code>add</code>, <code>commit</code></li><li>Sube tu rama con <code>push</code> y crea la <b>Pull Request desde GitHub</b></li></ol>
     <div class="term2" id="t4"></div>
   </div>
   <div class="stepper"><button class="btn ghost" id="prev4" disabled>← Anterior</button><div class="dots" id="dots4"><i></i><i></i><i></i><i></i><i></i></div><button class="btn" id="next4">Siguiente →</button></div>
@@ -630,15 +630,25 @@ const STEPS=[
 [['cmd','git status','qué ha cambiado'],['out','On branch main'],['out','nothing to commit, working tree clean'],
  ['cmd',`git switch -c pagina-${Y}`,'crea tu rama y se pasa a ella'],['out',`Switched to a new branch 'pagina-${Y}'`],
  ['cmd',`cp participantes/_plantilla.html participantes/${Y}.html`,'copia la plantilla'],
- ['c','# edita el archivo con tu nombre y guarda'],
+ ['c','# Sustituye TU_USUARIO por tu usuario real en todos los comandos'],
+ ['c',`# Abre participantes/${Y}.html, edita tus datos y guarda (Ctrl+S)`],
+ ['c','# Modifica solo tu archivo, no la plantilla ni los archivos de otros'],
  ['cmd','git status'],['out','Untracked files:'],['out',`        participantes/${Y}.html`,'rd'],
  ['cmd',`git add participantes/${Y}.html`,'prepara el archivo'],
  ['cmd',`git commit -m "Añade la página de ${Y}"`,'guarda la foto con su mensaje'],['out',`[pagina-${Y} 3f2a9c1] Añade la página de ${Y}`],['out',' 1 file changed, 14 insertions(+)']],
 [['cmd',`git push -u origin pagina-${Y}`,'sube tu rama a tu fork'],['prog','Writing objects'],
- ['out',`remote: Create a pull request for 'pagina-${Y}' on GitHub by visiting:`],['out',`remote:   https://github.com/${Y}/${R}/pull/new/pagina-${Y}`],
- ['link','# Abre la Pull Request → ',`github.com/${O}/${R}/pulls`,`https://github.com/${O}/${R}/pulls`],
- ['cmd',`git remote add upstream https://github.com/${O}/${R}.git`,'enlaza el repositorio original'],
- ['cmd','git switch main'],['cmd','git pull upstream main','trae lo nuevo del original'],['out',`From https://github.com/${O}/${R}`],['out','Already up to date.'],
+ ['out',`remote: Create a pull request for 'pagina-${Y}' on GitHub by visiting:`],['c','# GitHub puede mostrar un enlace directo a la PR en la salida del push'],
+ ['c','# El push NO crea la PR. Ahora abre GitHub en el navegador.'],
+ ['link','# Abre GitHub y entra en TU fork → ','github.com','https://github.com/'],
+ ['c','# Pulsa Compare & pull request (o Pull requests → New pull request)'],
+ ['c','# Si hace falta, pulsa compare across forks'],
+ ['c',`# Base: ${O}/${R} · main (destino)`],
+ ['c',`# Head: tu fork · pagina-${Y} (origen)`],
+ ['c','# Revisa que solo aparezca tu archivo, escribe un título'],
+ ['c','# Pulsa Create pull request y confirma si se solicita'],
+ ['link','# Comprueba que tu PR aparece en el taller → ',`github.com/${O}/${R}/pulls`,`https://github.com/${O}/${R}/pulls`],
+ ['c','# Si te piden cambios, edita, haz add, commit y push en la misma rama'],
+ ['c','# No necesitas git pull ni configurar upstream para enviar la PR'],
  ['link','# Cuando te fusionen, tu página sale aquí → ',`${O}.github.io/${R}/`,`https://${O}.github.io/${R}/`]]];
 const sc=()=>{t.scrollTop=t.scrollHeight},W=RM?0:15;
 const lnk=(d,txt,href)=>{const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=txt;d.append(a);return a};
